@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fafc">
+  <title>여름방학 계획</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="icon-sprite">
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m20 6-11 11-5-5"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>
+    </symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24">
+      <path d="m18 15-6-6-6 6"/>
+    </symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24">
+      <path d="M12 12h.01M19 12h.01M5 12h.01"/>
+    </symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6"/>
+    </symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
+  </svg>
+
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">2026 여름방학</p>
+        <h1>방학 계획표</h1>
+      </div>
+      <button class="icon-button" id="exportBtn" type="button" aria-label="CSV 내보내기" title="CSV 내보내기">
+        <svg><use href="#icon-download"></use></svg>
+      </button>
+    </header>
+
+    <section class="status-band" aria-label="오늘 기록">
+      <div class="selected-date-line">
+        <strong id="selectedDateText">-</strong>
+        <div class="heart-row" id="heartRow" aria-label="등록한 활동 수"></div>
+      </div>
+    </section>
+
+    <nav class="tab-bar" aria-label="보기 선택">
+      <button class="tab active" type="button" data-view="day">
+        <svg><use href="#icon-calendar"></use></svg>
+        <span>하루</span>
+      </button>
+      <button class="tab" type="button" data-view="activities">
+        <svg><use href="#icon-list"></use></svg>
+        <span>목록</span>
+      </button>
+    </nav>
+
+    <section class="view active" id="dayView" aria-label="하루 계획">
+      <section class="week-picker" aria-label="주간 날짜 선택">
+        <div class="week-nav">
+          <button class="week-button" id="prevWeekBtn" type="button" aria-label="이전 주" title="이전 주">
+            <svg><use href="#icon-left"></use></svg>
+          </button>
+          <strong id="weekRangeText">-</strong>
+          <button class="week-button" id="nextWeekBtn" type="button" aria-label="다음 주" title="다음 주">
+            <svg><use href="#icon-right"></use></svg>
+          </button>
+        </div>
+        <div class="date-strip" id="dateStrip"></div>
+      </section>
+
+      <div class="task-groups" id="taskGroups"></div>
+
+      <form class="quick-add" id="quickAddForm">
+        <select id="categorySelect" aria-label="분야 선택"></select>
+        <input id="taskInput" type="text" autocomplete="off" placeholder="한 일 입력">
+        <button class="primary-button" type="submit" aria-label="추가" title="추가">
+          <svg><use href="#icon-plus"></use></svg>
+        </button>
+      </form>
+    </section>
+
+    <section class="view" id="activitiesView" aria-label="활동 목록">
+      <div class="activity-list" id="activityList"></div>
+
+      <form class="activity-add" id="activityAddForm">
+        <select id="activityCategorySelect" aria-label="분야 선택"></select>
+        <input id="activityInput" type="text" autocomplete="off" placeholder="새 활동">
+        <button class="primary-button wide" type="submit">
+          <svg><use href="#icon-plus"></use></svg>
+          <span>활동 추가</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <template id="emptyTemplate">
+    <div class="empty-state">
+      <strong>아직 기록이 없어요</strong>
+      <span>오늘 한 일을 목록에서 누르거나 위 입력창으로 추가하세요.</span>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

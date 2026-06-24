@@ -1,0 +1,489 @@
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --ink: #15191f;
+  --muted: #667085;
+  --line: #d9e1e8;
+  --blue: #2563eb;
+  --green: #0f9f6e;
+  --yellow: #f5b544;
+  --red: #e5534b;
+  --pink: #e85d8f;
+  --shadow: 0 16px 40px rgba(31, 41, 55, .10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(37, 99, 235, .08), transparent 260px),
+    var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-sprite {
+  display: none;
+}
+
+.app-shell {
+  width: min(100%, 560px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 2px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.icon-button,
+.primary-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status-band {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 10px 26px rgba(31, 41, 55, .07);
+}
+
+.selected-date-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#selectedDateText {
+  display: inline-block;
+  min-width: 0;
+  font-size: 19px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.heart-row {
+  flex: 1;
+  min-width: 0;
+  color: var(--pink);
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--muted);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tab.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.tab svg {
+  width: 19px;
+  height: 19px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.week-picker {
+  margin-bottom: 10px;
+}
+
+.week-nav {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.week-nav strong {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.week-button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.week-button:disabled {
+  color: #cbd5df;
+}
+
+.week-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.date-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.date-chip {
+  min-height: 38px;
+  min-width: 0;
+  padding: 0 1px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.date-chip.active {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.date-chip:disabled {
+  background: #edf2f7;
+  color: #a3adba;
+  cursor: default;
+}
+
+.quick-add,
+.activity-add {
+  display: grid;
+  grid-template-columns: 112px 1fr 44px;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.activity-add {
+  grid-template-columns: 112px 1fr;
+  margin-top: 4px;
+}
+
+select,
+input {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  outline: 0;
+}
+
+select,
+input {
+  height: 44px;
+  padding: 0 12px;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
+}
+
+.wide {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.activity-add .wide {
+  grid-column: 1 / -1;
+}
+
+.group,
+.category-block {
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.group-title,
+.category-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 50px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #f1f5f9;
+  font-weight: 900;
+}
+
+.group-title > div,
+.category-title > div {
+  flex: 1;
+}
+
+.group-title strong {
+  display: block;
+}
+
+.group-title span,
+.category-title span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.task-row,
+.activity-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 64px;
+}
+
+.task-row-wrap,
+.activity-row {
+  border-bottom: 1px solid #edf1f5;
+}
+
+.activity-row {
+  grid-template-columns: 1fr auto;
+  padding-left: 14px;
+}
+
+.activity-row.editing {
+  grid-template-columns: 104px 1fr auto;
+  gap: 8px;
+  padding: 8px 4px 8px 10px;
+}
+
+.task-row.editing {
+  grid-template-columns: 104px 1fr auto;
+  gap: 8px;
+  padding: 8px 4px 8px 10px;
+}
+
+.task-row-wrap:last-child,
+.activity-row:last-child {
+  border-bottom: 0;
+}
+
+.delete-button,
+.pick-button,
+.move-button,
+.more-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.task-main {
+  min-width: 0;
+  padding: 8px 6px 8px 14px;
+}
+
+.task-category {
+  display: inline-block;
+  margin-bottom: 3px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.task-name,
+.activity-name {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-weight: 760;
+}
+
+.task-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 34px);
+  align-items: center;
+  padding-right: 4px;
+}
+
+.task-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 0 8px 10px 14px;
+}
+
+.task-tools button {
+  display: flex;
+  width: 100%;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.task-tools svg {
+  width: 16px;
+  height: 16px;
+}
+
+.task-actions.editing-actions {
+  grid-template-columns: repeat(3, 36px);
+}
+
+.activity-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 38px;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.task-actions button {
+  width: 34px;
+  height: 44px;
+}
+
+.activity-actions button {
+  width: 38px;
+  height: 44px;
+}
+
+.task-actions svg,
+.activity-actions svg {
+  width: 18px;
+  height: 18px;
+}
+
+.move-button:disabled {
+  color: #cbd5df;
+  cursor: default;
+}
+
+.delete-button {
+  color: var(--red);
+}
+
+.pick-button {
+  color: var(--blue);
+}
+
+.empty-state {
+  display: grid;
+  gap: 6px;
+  padding: 28px 18px;
+  border: 1px dashed #b8c4d1;
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+@media (min-width: 520px) {
+  .status-band {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
